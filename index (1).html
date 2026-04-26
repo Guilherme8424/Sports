@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Camisa 12 Sports - Painel do Barbeiro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e8e8e8;
+        }
+
+        .logo h1 {
+            color: #e6b422;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo p {
+            color: #6c757d;
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #fff8e7, #fff4dc);
+            border-radius: 20px;
+            padding: 0.8rem 1.5rem;
+            text-align: center;
+            border: 1px solid #e6b42230;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e6b422;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .pedidos-area {
+            flex: 2;
+            min-width: 350px;
+        }
+
+        .caixa-area {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e8e8e8;
+        }
+
+        .card h2 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #e6b422;
+            padding-left: 12px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #495057;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active {
+            background: #e6b422;
+            color: white;
+            border-color: #e6b422;
+        }
+
+        .pedidos-list {
+            max-height: 550px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .pedido-item {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e6b422;
+        }
+
+        .pedido-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .pedido-nome {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-pendente { background: #fff3cd; color: #856404; }
+        .status-confirmado { background: #d4edda; color: #155724; }
+        .status-finalizado { background: #cce5ff; color: #004085; }
+
+        .pedido-info {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin: 6px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .action-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            padding: 6px 14px;
+            border-radius: 30px;
+            color: #495057;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-confirm { background: #28a745; color: white; border: none; }
+        .btn-finish { background: #e6b422; color: white; border: none; }
+        .btn-whats { background: #25D366; color: white; border: none; }
+        .btn-delete { background: #dc3545; color: white; border: none; }
+
+        .total-cash {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #e6b422;
+            text-align: center;
+            margin: 15px 0;
+            background: #fff8e7;
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .config-card {
+            background: #ffffff;
+        }
+
+        .config-row {
+            margin-bottom: 1rem;
+        }
+
+        .config-row label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        .config-row input {
+            width: 100%;
+            padding: 14px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .config-row input:focus {
+            border-color: #e6b422;
+        }
+
+        .config-row small {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.7rem;
+            color: #6c757d;
+        }
+
+        .example-box {
+            background: #e9ecef;
+            padding: 12px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            margin: 12px 0;
+        }
+
+        .example-box strong {
+            color: #e6b422;
+        }
+
+        .current-number-card {
+            background: linear-gradient(135deg, #e6b42210, #fff4dc);
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+            border: 1px solid #e6b42230;
+        }
+
+        .save-btn {
+            background: #e6b422;
+            border: none;
+            padding: 12px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #c49a1a;
+            transform: scale(0.98);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .price-row input {
+            width: 100px;
+            padding: 10px;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .small-save {
+            background: #e6b422;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e0e0e0;
+            margin: 15px 0;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #adb5bd;
+            font-style: italic;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 500;
+            z-index: 1000;
+            animation: fadeInOut 3s ease;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(20px); }
+        }
+
+        @media (max-width: 800px) {
+            body { padding: 1rem; }
+            .dashboard { flex-direction: column; }
+            .header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <h1>⚽✂️ Barbearia Camisa 12 Sports</h1>
+            <p>Painel do Barbeiro - Gerencie pedidos, confirmações e caixa</p>
+        </div>
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number" id="totalPendentes">0</div>
+                <div class="stat-label">📌 Pendentes</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="totalHoje">0</div>
+                <div class="stat-label">📅 Hoje</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="totalConfirmados">0</div>
+                <div class="stat-label">✅ Confirmados</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- ÁREA DE PEDIDOS -->
+        <div class="pedidos-area">
+            <div class="card">
+                <h2>📋 Área de Pedidos</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <button class="filter-btn" data-filter="pendente">⏳ Pendentes</button>
+                    <button class="filter-btn" data-filter="confirmado">✅ Confirmados</button>
+                    <button class="filter-btn" data-filter="finalizado">🏁 Finalizados</button>
+                </div>
+                <div class="pedidos-list" id="listaPedidos">
+                    <div class="empty-message">📭 Nenhum pedido encontrado</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÁREA DE CAIXA E CONFIGURAÇÕES -->
+        <div class="caixa-area">
+            <!-- Caixa do Dia -->
+            <div class="card">
+                <h2>💰 Caixa do Dia</h2>
+                <div class="total-cash" id="caixaTotal">R$ 0,00</div>
+                <div id="vendasLista"></div>
+                <hr>
+                <button id="zerarCaixa" class="action-btn" style="width:100%; background:#6c5ce7; color:white; border:none; padding:12px;">🔄 Fechar Caixa / Zerar</button>
+            </div>
+
+            <!-- CONFIGURAÇÃO DO WHATSAPP - FUNÇÃO CORRIGIDA -->
+            <div class="card config-card">
+                <h2>📱 Configurar WhatsApp da Barbearia</h2>
+                
+                <div class="current-number-card" id="currentNumberDisplay">
+                    📞 <strong>Número atual:</strong> 
+                    <span id="numeroAtual" style="color:#e6b422; font-weight:bold;">Não configurado</span>
+                </div>
+
+                <div class="config-row">
+                    <label>📞 Seu número da Barbearia (WhatsApp)</label>
+                    <input type="tel" id="barbeariaWhats" placeholder="Ex: 5511999999999" value="">
+                    <small>⚠️ Digite apenas números, sem espaços ou caracteres especiais</small>
+                </div>
+
+                <div class="example-box">
+                    📌 <strong>Exemplos de formato correto:</strong><br>
+                    • São Paulo (11): <strong>5511999999999</strong><br>
+                    • Rio de Janeiro (21): <strong>5521999999999</strong><br>
+                    • Belo Horizonte (31): <strong>5531999999999</strong><br>
+                    <span style="font-size:0.7rem;">(55 = Brasil + DDD + Número)</span>
+                </div>
+
+                <button id="saveBarbeariaWhats" class="save-btn">💾 SALVAR MEU NÚMERO</button>
+                
+                <div style="margin-top: 12px; font-size:0.7rem; text-align:center; color:#6c757d;">
+                    ✅ Após salvar, os pedidos dos clientes serão enviados para este WhatsApp
+                </div>
+            </div>
+
+            <!-- Editar Preços -->
+            <div class="card">
+                <h2>⚙️ Editar Preços</h2>
+                <div class="price-row">
+                    <span>✂️ Corte Esportivo:</span>
+                    <input type="number" id="editCorte" step="1" value="35">
+                    <button id="saveCorte" class="small-save">Salvar</button>
+                </div>
+                <div class="price-row">
+                    <span>🧔 Barba Premium:</span>
+                    <input type="number" id="editBarba" step="1" value="25">
+                    <button id="saveBarba" class="small-save">Salvar</button>
+                </div>
+                <div style="font-size:0.75rem; color:#e6b422; margin-top:10px; text-align:center;">
+                    💡 Combo = Corte + Barba - R$5 (automático)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Dados principais
+    let pedidos = [];
+    let caixa = { total: 0, vendas: [] };
+    let precos = { corte: 35, barba: 25 };
+    let barbeariaWhats = "";
+    let filtroAtual = "todos";
+
+    // Mostrar mensagem flutuante
+    function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-message';
+        toast.textContent = message;
+        toast.style.background = isError ? '#dc3545' : '#28a745';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Carregar todos os dados
+    function carregarDados() {
+        try {
+            const savedPedidos = localStorage.getItem('barbearia12_pedidos');
+            pedidos = savedPedidos ? JSON.parse(savedPedidos) : [];
+            
+            const savedCaixa = localStorage.getItem('barbearia12_caixa');
+            caixa = savedCaixa ? JSON.parse(savedCaixa) : { total: 0, vendas: [] };
+            
+            const savedPrecos = localStorage.getItem('barbearia12_precos');
+            if(savedPrecos) {
+                precos = JSON.parse(savedPrecos);
+            }
+            
+            // Carregar número da barbearia - CORRIGIDO
+            const savedWhats = localStorage.getItem('barbearia12_whats');
+            console.log("Número salvo no storage:", savedWhats);
+            
+            if(savedWhats && savedWhats !== "null" && savedWhats !== "undefined" && savedWhats !== "") {
+                barbeariaWhats = savedWhats;
+            } else {
+                barbeariaWhats = "";
+            }
+            
+            // Atualizar campos
+            document.getElementById('editCorte').value = precos.corte;
+            document.getElementById('editBarba').value = precos.barba;
+            document.getElementById('barbeariaWhats').value = barbeariaWhats;
+            
+            // Atualizar display do número atual
+            const numeroAtualSpan = document.getElementById('numeroAtual');
+            if(numeroAtualSpan) {
+                if(barbeariaWhats && barbeariaWhats.length >= 10) {
+                    let numFormatado = barbeariaWhats;
+                    if(numFormatado.startsWith('55') && numFormatado.length >= 12) {
+                        numFormatado = `(${numFormatado.substring(2,4)}) ${numFormatado.substring(4,9)}-${numFormatado.substring(9)}`;
+                    }
+                    numeroAtualSpan.innerHTML = numFormatado;
+                } else {
+                    numeroAtualSpan.innerHTML = "❌ NÃO CONFIGURADO";
+                    numeroAtualSpan.style.color = "#dc3545";
+                }
+            }
+            
+            atualizarStats();
+            renderizarPedidos();
+            atualizarCaixa();
+        } catch(e) {
+            console.error("Erro ao carregar dados:", e);
+        }
+    }
+
+    function salvarPedidos() {
+        localStorage.setItem('barbearia12_pedidos', JSON.stringify(pedidos));
+        atualizarStats();
+    }
+
+    function salvarPrecos() {
+        localStorage.setItem('barbearia12_precos', JSON.stringify(precos));
+        // Notificar o sistema do cliente
+        window.dispatchEvent(new StorageEvent('storage', { key: 'barbearia12_precos' }));
+        showToast("✅ Preços atualizados com sucesso!");
+    }
+
+    function salvarCaixa() {
+        localStorage.setItem('barbearia12_caixa', JSON.stringify(caixa));
+    }
+
+    // FUNÇÃO PRINCIPAL PARA SALVAR WHATSAPP - CORRIGIDA
+    function salvarWhatsApp() {
+        let numeroDigitado = document.getElementById('barbeariaWhats').value.trim();
+        
+        // Remover tudo que não é número
+        numeroDigitado = numeroDigitado.replace(/\D/g, '');
+        
+        console.log("Número processado:", numeroDigitado);
+        
+        // Validar número
+        if(numeroDigitado.length < 10) {
+            showToast("❌ Número inválido! Digite pelo menos 10 dígitos.", true);
+            return false;
+        }
+        
+        // Garantir que tem 55 no início
+        if(!numeroDigitado.startsWith('55')) {
+            numeroDigitado = '55' + numeroDigitado;
+        }
+        
+        // Salvar no localStorage
+        barbeariaWhats = numeroDigitado;
+        localStorage.setItem('barbearia12_whats', barbeariaWhats);
+        
+        // Atualizar também no sistema do cliente
+        localStorage.setItem('barbearia12_dono_whats', barbeariaWhats);
+        
+        // Atualizar display
+        const numeroAtualSpan = document.getElementById('numeroAtual');
+        if(numeroAtualSpan) {
+            let numFormatado = barbeariaWhats;
+            if(numFormatado.startsWith('55') && numFormatado.length >= 12) {
+                numFormatado = `(${numFormatado.substring(2,4)}) ${numFormatado.substring(4,9)}-${numFormatado.substring(9)}`;
+            }
+            numeroAtualSpan.innerHTML = numFormatado;
+            numeroAtualSpan.style.color = "#e6b422";
+        }
+        
+        showToast(`✅ Número salvo com sucesso! ${barbeariaWhats}`);
+        console.log("Número salvo:", barbeariaWhats);
+        return true;
+    }
+
+    function atualizarStats() {
+        const pendentes = pedidos.filter(p => p.status === 'pendente').length;
+        const confirmados = pedidos.filter(p => p.status === 'confirmado').length;
+        const hoje = new Date().toISOString().split('T')[0];
+        const agendadosHoje = pedidos.filter(p => p.data === hoje).length;
+        
+        document.getElementById('totalPendentes').innerText = pendentes;
+        document.getElementById('totalConfirmados').innerText = confirmados;
+        document.getElementById('totalHoje').innerText = agendadosHoje;
+    }
+
+    // Enviar confirmação para o cliente via WhatsApp
+    function enviarConfirmacaoCliente(pedido) {
+        // Verificar se o número da barbearia está configurado
+        if(!barbeariaWhats || barbeariaWhats.length < 10) {
+            showToast("⚠️ Configure o WhatsApp da barbearia antes de confirmar pedidos!", true);
+            return false;
+        }
+        
+        const servicoNome = pedido.servicoNome || (pedido.servico === 'corte' ? 'Corte Esportivo' : (pedido.servico === 'barba' ? 'Barba Premium' : 'Combo Camisa 12'));
+        const mensagem = `✅ *BARBEARIA CAMISA 12 SPORTS* - AGENDAMENTO CONFIRMADO!\n\n` +
+            `👤 Olá ${pedido.nome}!\n` +
+            `✂️ Serviço: ${servicoNome}\n` +
+            `📅 Data: ${pedido.dataFormatada}\n` +
+            `⏰ Horário: ${pedido.horario}\n` +
+            `💰 Valor: R$ ${pedido.valor.toFixed(2)}\n\n` +
+            `🧔🏼‍♂️ Estamos te esperando!\n` +
+            `📍 Barbearia Camisa 12 Sports`;
+        
+        let numeroCliente = pedido.whats.replace(/\D/g, '');
+        if(!numeroCliente.startsWith('55')) numeroCliente = '55' + numeroCliente;
+        
+        const url = `https://wa.me/${numeroCliente}?text=${encodeURIComponent(mensagem)}`;
+        window.open(url, '_blank');
+        showToast(`📱 Mensagem enviada para ${pedido.nome}`);
+        return true;
+    }
+
+    // Confirmar pedido
+    function confirmarPedido(id) {
+        const pedido = pedidos.find(p => p.id == id);
+        if(pedido && pedido.status === 'pendente') {
+            if(!barbeariaWhats || barbeariaWhats.length < 10) {
+                if(confirm("⚠️ Você ainda não configurou seu WhatsApp da barbearia!\n\nClique em OK para configurar agora.")) {
+                    document.getElementById('barbeariaWhats').focus();
+                }
+                return;
+            }
+            pedido.status = 'confirmado';
+            salvarPedidos();
+            enviarConfirmacaoCliente(pedido);
+            renderizarPedidos();
+        }
+    }
+
+    function finalizarPedido(id) {
+        const pedido = pedidos.find(p => p.id == id);
+        if(pedido && pedido.status === 'confirmado') {
+            pedido.status = 'finalizado';
+            caixa.total += pedido.valor;
+            caixa.vendas.unshift({
+                cliente: pedido.nome,
+                servico: pedido.servicoNome,
+                valor: pedido.valor,
+                data: new Date().toLocaleString()
+            });
+            salvarCaixa();
+            salvarPedidos();
+            atualizarCaixa();
+            renderizarPedidos();
+            showToast(`💰 R$ ${pedido.valor.toFixed(2)} adicionado ao caixa!`);
+        }
+    }
+
+    function deletarPedido(id) {
+        const pedido = pedidos.find(p => p.id == id);
+        if(pedido && confirm(`Remover pedido de ${pedido.nome}?`)) {
+            pedidos = pedidos.filter(p => p.id != id);
+            salvarPedidos();
+            renderizarPedidos();
+            showToast(`🗑️ Pedido de ${pedido.nome} removido`);
+        }
+    }
+
+    function copiarWhats(id) {
+        const pedido = pedidos.find(p => p.id == id);
+        if(pedido) {
+            navigator.clipboard.writeText(pedido.whats);
+            showToast(`📋 WhatsApp copiado: ${pedido.whats}`);
+        }
+    }
+
+    function renderizarPedidos() {
+        let filtrados = filtroAtual === 'todos' ? pedidos : pedidos.filter(p => p.status === filtroAtual);
+        
+        const container = document.getElementById('listaPedidos');
+        if(filtrados.length === 0) {
+            container.innerHTML = '<div class="empty-message">📭 Nenhum pedido encontrado</div>';
+            return;
+        }
+        
+        let html = '';
+        filtrados.forEach(p => {
+            let statusClass = p.status === 'pendente' ? 'status-pendente' : (p.status === 'confirmado' ? 'status-confirmado' : 'status-finalizado');
+            let statusText = p.status === 'pendente' ? '⏳ Pendente' : (p.status === 'confirmado' ? '✅ Confirmado' : '🏁 Finalizado');
+            
+            html += `
+                <div class="pedido-item">
+                    <div class="pedido-header">
+                        <span class="pedido-nome">👤 ${p.nome}</span>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="pedido-info">
+                        <span>📞 ${p.whats}</span>
+                        <span>✂️ ${p.servicoNome || p.servico}</span>
+                        <span>💰 R$ ${p.valor.toFixed(2)}</span>
+                    </div>
+                    <div class="pedido-info">
+                        <span>📅 ${p.dataFormatada}</span>
+                        <span>⏰ ${p.horario}</span>
+                    </div>
+                    ${p.obs ? `<div class="pedido-info">💬 Obs: ${p.obs}</div>` : ''}
+                    <div class="action-buttons">
+                        ${p.status === 'pendente' ? `<button class="action-btn btn-confirm" onclick="confirmarPedido(${p.id})">✅ Confirmar</button>` : ''}
+                        ${p.status === 'confirmado' ? `<button class="action-btn btn-finish" onclick="finalizarPedido(${p.id})">💰 Finalizar</button>` : ''}
+                        <button class="action-btn btn-whats" onclick="copiarWhats(${p.id})">📋 Copiar WhatsApp</button>
+                        <button class="action-btn btn-delete" onclick="deletarPedido(${p.id})">🗑️ Excluir</button>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function atualizarCaixa() {
+        document.getElementById('caixaTotal').innerHTML = `R$ ${caixa.total.toFixed(2)}`;
+        const vendasDiv = document.getElementById('vendasLista');
+        if(caixa.vendas.length === 0) {
+            vendasDiv.innerHTML = '<div class="empty-message">Nenhuma venda finalizada hoje</div>';
+            return;
+        }
+        let html = '';
+        caixa.vendas.forEach(v => {
+            html += `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #e0e0e0;">
+                        <span>${v.cliente}</span>
+                        <span style="color:#e6b422; font-weight:bold;">R$ ${v.valor.toFixed(2)}</span>
+                    </div>`;
+        });
+        vendasDiv.innerHTML = html;
+    }
+
+    function zerarCaixa() {
+        if(confirm(`Fechar caixa? Total atual: R$ ${caixa.total.toFixed(2)}`)) {
+            caixa = { total: 0, vendas: [] };
+            salvarCaixa();
+            atualizarCaixa();
+            showToast("✅ Caixa zerado com sucesso!");
+        }
+    }
+
+    // EVENTOS
+    document.getElementById('saveBarbeariaWhats').onclick = () => {
+        salvarWhatsApp();
+    };
+
+    document.getElementById('saveCorte').onclick = () => {
+        const novo = parseFloat(document.getElementById('editCorte').value);
+        if(!isNaN(novo) && novo > 0) {
+            precos.corte = novo;
+            salvarPrecos();
+        } else showToast("❌ Valor inválido!", true);
+    };
+    
+    document.getElementById('saveBarba').onclick = () => {
+        const novo = parseFloat(document.getElementById('editBarba').value);
+        if(!isNaN(novo) && novo > 0) {
+            precos.barba = novo;
+            salvarPrecos();
+        } else showToast("❌ Valor inválido!", true);
+    };
+
+    document.getElementById('zerarCaixa').onclick = zerarCaixa;
+    
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.onclick = () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filtroAtual = btn.dataset.filter;
+            renderizarPedidos();
+        };
+    });
+
+    // Auto-refresh a cada 5 segundos
+    setInterval(() => {
+        carregarDados();
+        renderizarPedidos();
+    }, 5000);
+
+    // Expor funções globalmente
+    window.confirmarPedido = confirmarPedido;
+    window.finalizarPedido = finalizarPedido;
+    window.deletarPedido = deletarPedido;
+    window.copiarWhats = copiarWhats;
+    
+    // Inicializar
+    carregarDados();
+</script>
+</body>
+</html>
